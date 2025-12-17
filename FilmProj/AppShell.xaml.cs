@@ -5,6 +5,9 @@
         public AppShell()
         {
             InitializeComponent();
+
+            Routing.RegisterRoute(nameof(FilmDetailsPage), typeof(FilmDetailsPage));
+            Routing.RegisterRoute(nameof(FavouritesPage), typeof(FavouritesPage));
         }
     }
 }

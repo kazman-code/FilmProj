@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FilmProj
 {
-    internal class UserInfo
+    public class UserInfo
     {
     }
 }

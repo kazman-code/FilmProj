@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilmProj.SettingsPage"
+             Title="SettingsPage">
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="Appearance"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Dark Mode" VerticalOptions="Center"/>
+            <Switch x:Name="DarkModeSwitch"
+                    Toggled="DarkModeSwitch_Toggled"/>
+        
+
+        <Label Text="Your Name"
+               FontSize="18"
+               FontAttributes="Bold" />
+
+        <Entry x:Name="UsernameEntry"
+               Placeholder="Enter your name" />
+
+        <Button Text="Save"
+                Clicked="Save_Clicked" />
+
+        <Label x:Name="SavedLabel"
+               TextColor="Green"
+               IsVisible="False"
+               Text="Saved!" />
+
+        </HorizontalStackLayout>
+
+
+    </VerticalStackLayout>
+</ContentPage>

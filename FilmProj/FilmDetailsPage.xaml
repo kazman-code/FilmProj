@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilmProj.FilmDetailsPage"
+             Title="FilmDetailsPage">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        
+        
+        
+        <Label Text="{Binding emoji}" FontSize="80" HorizontalOptions="Center"/>
+        <Label Text="{Binding title}" FontSize="24"/>
+        <Label Text="{Binding year}" />
+        <Label Text="{Binding director}"/>
+        <Label Text="{Binding GenreString}"/>
+
+        <Button Text="Add to Favourites" Clicked="AddToFav_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>

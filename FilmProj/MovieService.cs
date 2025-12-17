@@ -12,24 +12,32 @@ namespace FilmProj
         private readonly string localPath = Path.Combine(FileSystem.Current.AppDataDirectory, "movies.json");
         private readonly string url = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/refs/heads/main/moviesemoji.json";
 
-        public async Task<List<FilmProj.Film>> GetMoviesAysnc()
+        public async Task<List<Film>> GetMoviesAsync()
         {
-            if (File.Exists(localPath))
+            try
             {
-                string json = await File.ReadAllTextAsync(localPath);
-                return JsonSerializer.Deserialize<List<FilmProj.Film>>(json);
+                // checks if local file exists, load from storage
+                if (File.Exists(localPath))
+                {
+                    string json = await File.ReadAllTextAsync(localPath);
+                    return JsonSerializer.Deserialize<List<Film>>(json);
+                }
+
+                // Otherwise download online version
+                using HttpClient client = new HttpClient();
+                var jsonString = await client.GetStringAsync(url);
+
+                // Save locally
+                await File.WriteAllTextAsync(localPath, jsonString);
+
+                return JsonSerializer.Deserialize<List<Film>>(jsonString);
             }
-
-            // If info is not already svaed it will be downloaded
-            using var client = new HttpClient();
-            string downloadedJson = await client.GetStringAsync(url);
-
-            // The json is saved locally so it does not have to be reinstalled every time the app is used
-            await File.WriteAllTextAsync(localPath, downloadedJson);
-
-            // The film list is returned
-            return JsonSerializer.Deserialize<List<FilmProj.Film>>(downloadedJson);
+            catch (Exception ex)
+            {
+                // Avoid crashes and gives reason for why it does not work
+                Console.WriteLine("Error loading movies: " + ex.Message);
+                return new List<Film>();
+            }
         }
-
     }
 }

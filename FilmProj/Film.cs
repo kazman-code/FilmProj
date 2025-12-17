@@ -8,14 +8,16 @@ namespace FilmProj
 {
     public class Film
     {
-        public string Title {  get; set; }
-        public int Year { get; set; }
-        public List<string> Genre {  get; set; }
-        public string Drector {  get; set; }
-        public double Rating {  get; set; }
-        public string Emoji {  get; set; }
 
-        //makes ui a tad cleaner for better user experience
-        public string GenreString => string.Join(", ", Genre);
+        //gets info from json MAKE SURE IT MATCHES FILE!!!!
+        public string title {  get; set; }
+        public int year { get; set; }
+        public List<string> genre {  get; set; }
+        public string director {  get; set; }
+        public double rating {  get; set; }
+        public string emoji {  get; set; }
+
+        public string GenreString => genre != null ? string.Join(", ", genre) : "";
+
     }
 }
