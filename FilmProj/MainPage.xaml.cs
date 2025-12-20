@@ -47,6 +47,8 @@ namespace FilmProj
             if (selectedFilm == null)
                 return;
 
+            await HistoryService.AddToHistoryAsync(selectedFilm);
+
             var page = new FilmDetailsPage();
             page.BindingContext = selectedFilm;
 
@@ -73,32 +75,17 @@ namespace FilmProj
             if (film == null)
                 return;
 
+            await button.ScaleTo(1.3, 100);
+            await button.ScaleTo(1.0, 100);
+
             await FavouriteService.AddToFavouritesAsync(film);
            
         }
 
+       
 
-        protected override async void OnAppearing()
-        {
-            base.OnAppearing();
 
-            string username = UserService.GetUsername();
-
-            if (string.IsNullOrWhiteSpace(username))
-            {
-                username = await DisplayPromptAsync(
-                    "Welcome",
-                    "Enter your name:",
-                    "Save",
-                    "Cancel"
-                );
-
-                if (!string.IsNullOrWhiteSpace(username))
-                {
-                    UserService.SaveUsername(username);
-                }
-            }
-        }
+        //sorts films by year, rating, and director
 
         private void SortByYear_Clicked(object sender, EventArgs e)
         {
@@ -113,6 +100,15 @@ namespace FilmProj
         {
             var sorted = allFilms
                 .OrderByDescending(f => f.rating)
+                .ToList();
+
+            FilmsCollectionView.ItemsSource = sorted;
+        }
+
+        private void SortByDirector_Clicked(object sender, EventArgs e)
+        {
+            var sorted = allFilms
+                .OrderBy(f => f.director)
                 .ToList();
 
             FilmsCollectionView.ItemsSource = sorted;

@@ -9,21 +9,14 @@
                FontSize="20"
                FontAttributes="Bold" />
 
+        
+
         <HorizontalStackLayout Spacing="10">
             <Label Text="Dark Mode" VerticalOptions="Center"/>
             <Switch x:Name="DarkModeSwitch"
                     Toggled="DarkModeSwitch_Toggled"/>
         
 
-        <Label Text="Your Name"
-               FontSize="18"
-               FontAttributes="Bold" />
-
-        <Entry x:Name="UsernameEntry"
-               Placeholder="Enter your name" />
-
-        <Button Text="Save"
-                Clicked="Save_Clicked" />
 
         <Label x:Name="SavedLabel"
                TextColor="Green"
@@ -34,6 +27,8 @@
        FontAttributes="Bold" />
 
             <Label x:Name="UsernameLabel" />
+
+            <Button Text="Switch User" Clicked="SwitchUser_Clicked" />
 
         </HorizontalStackLayout>
 

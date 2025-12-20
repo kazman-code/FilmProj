@@ -9,8 +9,6 @@ public partial class SettingsPage : ContentPage
         // This loads the users selected theme
         DarkModeSwitch.IsToggled = Preferences.Get("DarkMode", false);
 
-        //Users username
-        UsernameEntry.Text = Preferences.Get("username", "");
     }
 
 
@@ -24,17 +22,20 @@ public partial class SettingsPage : ContentPage
             e.Value ? AppTheme.Dark : AppTheme.Light;
     }
 
-    //saves users chosen username
-    private void Save_Clicked(object sender, EventArgs e)
-    {
-        Preferences.Set("username", UsernameEntry.Text);
-        SavedLabel.IsVisible = true;
-    }
+   
 
     protected override void OnAppearing()
     {
         base.OnAppearing();
         UsernameLabel.Text = UserService.GetUsername();
     }
+
+    private void SwitchUser_Clicked(object sender, EventArgs e)
+    {
+        Preferences.Remove("username");
+
+        Application.Current!.Windows[0].Page = new UsernamePage();
+    }
+
 
 }

@@ -3,7 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FilmProj.MainPage">
 
-    <VerticalStackLayout Padding="15" Spacing="15">
+    <ScrollView>
+
+        <VerticalStackLayout Padding="15" Spacing="15">
 
        
         <SearchBar 
@@ -11,13 +13,13 @@
             Placeholder="Search by title or genre..."
             TextChanged="SearchBarFilms_TextChanged" />
 
-        <Button Text="⭐ View Favourites"
-        Clicked="ViewFavourites_Clicked"/>
+      
 
         <HorizontalStackLayout Spacing="10">
             <Button Text="Sort by Year" Clicked="SortByYear_Clicked" />
             <Button Text="Sort by Rating" Clicked="SortByRating_Clicked" />
-        </HorizontalStackLayout>
+                <Button Text="Sort by Director" Clicked="SortByDirector_Clicked" />
+            </HorizontalStackLayout>
 
 
 
@@ -56,4 +58,6 @@
         </CollectionView>
 
     </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>
