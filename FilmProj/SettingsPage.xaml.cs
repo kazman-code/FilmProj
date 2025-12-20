@@ -30,4 +30,11 @@ public partial class SettingsPage : ContentPage
         Preferences.Set("username", UsernameEntry.Text);
         SavedLabel.IsVisible = true;
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        UsernameLabel.Text = UserService.GetUsername();
+    }
+
 }

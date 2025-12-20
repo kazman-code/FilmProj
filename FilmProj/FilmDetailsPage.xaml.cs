@@ -2,26 +2,26 @@ namespace FilmProj;
 
 public partial class FilmDetailsPage : ContentPage
 {
+    private Film currentFilm;
 
-	private Film currentFilm;
+    public FilmDetailsPage()
+    {
+        InitializeComponent();
+    }
 
-	public FilmDetailsPage(Film film)
-	{
-		InitializeComponent();
-		currentFilm = film;
-		BindingContext = film;
+    protected override void OnBindingContextChanged()
+    {
+        base.OnBindingContextChanged();
 
-
-	}
-
-	
-
+        currentFilm = BindingContext as Film;
+    }
 
     private async void AddToFav_Clicked(object sender, EventArgs e)
     {
+        if (currentFilm == null)
+            return;
+
         await FavouriteService.AddToFavouritesAsync(currentFilm);
         await DisplayAlert("Saved", "Added to favourites", "OK");
     }
-
-
 }

@@ -38,26 +38,21 @@ namespace FilmProj
             FilmsCollectionView.ItemsSource = filtered;
         }
 
-        private void FilmsCollectionView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private async void FilmsCollectionView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (e.CurrentSelection.Count == 0)
                 return;
 
-            var selectedFilm = e.CurrentSelection[0] as Film;//check this
-
-            if (selectedFilm == null) 
+            var selectedFilm = e.CurrentSelection[0] as Film;
+            if (selectedFilm == null)
                 return;
 
-            DisplayAlert(
-        selectedFilm.title,
-        $"Year: {selectedFilm.year}\nDirector: {selectedFilm.director}\nRating: {selectedFilm.rating}",
-        "OK"
-    );
+            var page = new FilmDetailsPage();
+            page.BindingContext = selectedFilm;
 
-            // allows the user to tap again
+            await Shell.Current.Navigation.PushAsync(page);
+
             FilmsCollectionView.SelectedItem = null;
-
-
 
         }
 
@@ -79,8 +74,51 @@ namespace FilmProj
                 return;
 
             await FavouriteService.AddToFavouritesAsync(film);
-            await DisplayAlert("Saved", $"{film.title} added to favourites", "OK");
+           
         }
+
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+
+            string username = UserService.GetUsername();
+
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                username = await DisplayPromptAsync(
+                    "Welcome",
+                    "Enter your name:",
+                    "Save",
+                    "Cancel"
+                );
+
+                if (!string.IsNullOrWhiteSpace(username))
+                {
+                    UserService.SaveUsername(username);
+                }
+            }
+        }
+
+        private void SortByYear_Clicked(object sender, EventArgs e)
+        {
+            var sorted = allFilms
+                .OrderByDescending(f => f.year)
+                .ToList();
+
+            FilmsCollectionView.ItemsSource = sorted;
+        }
+
+        private void SortByRating_Clicked(object sender, EventArgs e)
+        {
+            var sorted = allFilms
+                .OrderByDescending(f => f.rating)
+                .ToList();
+
+            FilmsCollectionView.ItemsSource = sorted;
+        }
+
+
 
 
     }

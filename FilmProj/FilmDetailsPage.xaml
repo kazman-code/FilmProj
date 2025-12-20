@@ -3,16 +3,25 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FilmProj.FilmDetailsPage"
              Title="FilmDetailsPage">
-    <VerticalStackLayout Padding="20" Spacing="15">
-        
-        
-        
-        <Label Text="{Binding emoji}" FontSize="80" HorizontalOptions="Center"/>
-        <Label Text="{Binding title}" FontSize="24"/>
-        <Label Text="{Binding year}" />
-        <Label Text="{Binding director}"/>
-        <Label Text="{Binding GenreString}"/>
+    <VerticalStackLayout Padding="20" Spacing="10">
 
-        <Button Text="Add to Favourites" Clicked="AddToFav_Clicked"/>
+        <Label Text="{Binding emoji}" FontSize="60" HorizontalOptions="Center" />
+
+        <Label Text="{Binding title}" FontSize="24" FontAttributes="Bold" />
+
+        <Label Text="Year:" FontAttributes="Bold" />
+        <Label Text="{Binding year}" />
+
+        <Label Text="Director:" FontAttributes="Bold" />
+        <Label Text="{Binding director}" />
+
+        <Label Text="Genres:" FontAttributes="Bold" />
+        <Label Text="{Binding GenreString}" />
+
+        <Label Text="Rating:" FontAttributes="Bold" />
+        <Label Text="{Binding rating}" />
+
+        <Button Text="Add to Favourites"
+                Clicked="AddToFav_Clicked" />
     </VerticalStackLayout>
 </ContentPage>

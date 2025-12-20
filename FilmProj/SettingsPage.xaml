@@ -30,6 +30,11 @@
                IsVisible="False"
                Text="Saved!" />
 
+            <Label Text="User"
+       FontAttributes="Bold" />
+
+            <Label x:Name="UsernameLabel" />
+
         </HorizontalStackLayout>
 
 

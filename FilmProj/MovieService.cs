@@ -16,25 +16,31 @@ namespace FilmProj
         {
             try
             {
-                // checks if local file exists, load from storage
+                string json;
+
+                // 1. Load JSON (local first, otherwise download)
                 if (File.Exists(localPath))
                 {
-                    string json = await File.ReadAllTextAsync(localPath);
-                    return JsonSerializer.Deserialize<List<Film>>(json);
+                    json = await File.ReadAllTextAsync(localPath);
+                }
+                else
+                {
+                    using HttpClient client = new HttpClient();
+                    json = await client.GetStringAsync(url);
+                    await File.WriteAllTextAsync(localPath, json);
                 }
 
-                // Otherwise download online version
-                using HttpClient client = new HttpClient();
-                var jsonString = await client.GetStringAsync(url);
+                // 2. IMPORTANT: case-insensitive JSON mapping
+                var options = new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                };
 
-                // Save locally
-                await File.WriteAllTextAsync(localPath, jsonString);
-
-                return JsonSerializer.Deserialize<List<Film>>(jsonString);
+                // 3. Deserialize safely
+                return JsonSerializer.Deserialize<List<Film>>(json, options) ?? new List<Film>();
             }
             catch (Exception ex)
             {
-                // Avoid crashes and gives reason for why it does not work
                 Console.WriteLine("Error loading movies: " + ex.Message);
                 return new List<Film>();
             }

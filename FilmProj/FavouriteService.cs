@@ -8,25 +8,36 @@ using System.Threading.Tasks;
 namespace FilmProj
 {
     public class FavouriteService
-    {
-        private static readonly string favPath =
-            Path.Combine(FileSystem.Current.AppDataDirectory, "favourites.json");
 
-        //json
+        //Each users favourite films and their viewing history in json files with their name so each person can have their own info 
+    {
+        private static string GetFavouritesPath()
+        {
+            string username = Preferences.Get("username", "default");
+
+            return Path.Combine(
+                FileSystem.Current.AppDataDirectory,
+                $"favourites_{username}.json"
+            );
+        }
+
         public static async Task<List<Film>> GetFavouritesAsync()
         {
-            if (!File.Exists(favPath))
+            string path = GetFavouritesPath();
+
+            if (!File.Exists(path))
                 return new List<Film>();
 
-            string json = await File.ReadAllTextAsync(favPath);
-            return JsonSerializer.Deserialize<List<Film>>(json) ?? new List<Film>();
+            string json = await File.ReadAllTextAsync(path);
+            return JsonSerializer.Deserialize<List<Film>>(json)
+                   ?? new List<Film>();
         }
 
         public static async Task AddToFavouritesAsync(Film film)
         {
             var favourites = await GetFavouritesAsync();
 
-            // Doesent allow there to be duplicates which stops crashes
+            // prevent duplicates
             if (favourites.Any(f => f.title == film.title && f.year == film.year))
                 return;
 
@@ -37,7 +48,8 @@ namespace FilmProj
                 WriteIndented = true
             });
 
-            await File.WriteAllTextAsync(favPath, json);
+            await File.WriteAllTextAsync(GetFavouritesPath(), json);
         }
+
     }
 }
