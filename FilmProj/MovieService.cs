@@ -18,7 +18,7 @@ namespace FilmProj
             {
                 string json;
 
-                // 1. Load JSON (local first, otherwise download)
+                // this loads json locally first or downloads it if it doesent exist
                 if (File.Exists(localPath))
                 {
                     json = await File.ReadAllTextAsync(localPath);
@@ -30,13 +30,13 @@ namespace FilmProj
                     await File.WriteAllTextAsync(localPath, json);
                 }
 
-                // 2. IMPORTANT: case-insensitive JSON mapping
+               
                 var options = new JsonSerializerOptions
                 {
                     PropertyNameCaseInsensitive = true
                 };
 
-                // 3. Deserialize safely
+                
                 return JsonSerializer.Deserialize<List<Film>>(json, options) ?? new List<Film>();
             }
             catch (Exception ex)

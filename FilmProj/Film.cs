@@ -9,7 +9,7 @@ namespace FilmProj
     public class Film
     {
 
-        //gets info from json MAKE SURE IT MATCHES FILE!!!!
+        //gets info from json 
         public string title {  get; set; }
         public int year { get; set; }
         public List<string> genre {  get; set; }

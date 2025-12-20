@@ -4,6 +4,7 @@
              x:Class="FilmProj.FavouritesPage"
              Title="FavouritesPage">
 
+    <!--.xaml for favourites page-->
     <CollectionView x:Name="FavCollection">
         <CollectionView.ItemTemplate>
             <DataTemplate>

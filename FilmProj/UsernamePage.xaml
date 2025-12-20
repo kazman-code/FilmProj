@@ -6,13 +6,9 @@
     <VerticalStackLayout Padding="30" Spacing="20"
                          VerticalOptions="Center">
 
-        <Label Text="Welcome 👋"
-               FontSize="28"
-               HorizontalOptions="Center" />
+        <Label Text="Welcome"    FontSize="28"   HorizontalOptions="Center" />
 
-        <Label Text="Enter your name to continue"
-               FontSize="16"
-               HorizontalOptions="Center" />
+        <Label Text="Enter your name to continue"          FontSize="16"  HorizontalOptions="Center" />
 
         <Entry x:Name="UsernameEntry"
                Placeholder="Your name" />

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 namespace FilmProj
 {
     public class HistoryData
+        //json info needed for history
     {
         public string title { get; set; }
         public int year { get; set; }

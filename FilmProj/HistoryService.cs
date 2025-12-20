@@ -9,6 +9,8 @@ namespace FilmProj
 {
     public static class HistoryService
     {
+
+        //ensures ech usaer has their own seperate info
         private static string GetHistoryPath()
         {
             string username = Preferences.Get("username", "default");
@@ -18,6 +20,8 @@ namespace FilmProj
             );
         }
 
+
+        // gets file path for current user
         public static async Task<List<HistoryData>> GetHistoryAsync()
         {
             string path = GetHistoryPath();
@@ -30,6 +34,7 @@ namespace FilmProj
                    ?? new List<HistoryData>();
         }
 
+        //loads users existing history
         public static async Task AddToHistoryAsync(Film film)
         {
             var history = await GetHistoryAsync();

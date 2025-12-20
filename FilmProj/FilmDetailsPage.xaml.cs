@@ -9,6 +9,8 @@ public partial class FilmDetailsPage : ContentPage
         InitializeComponent();
     }
 
+
+    //keeps record of displayed film
     protected override void OnBindingContextChanged()
     {
         base.OnBindingContextChanged();
@@ -16,6 +18,7 @@ public partial class FilmDetailsPage : ContentPage
         currentFilm = BindingContext as Film;
     }
 
+    //saves film to favourites
     private async void AddToFav_Clicked(object sender, EventArgs e)
     {
         if (currentFilm == null)

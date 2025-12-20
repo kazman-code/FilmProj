@@ -7,6 +7,7 @@ public partial class HistoryPage : ContentPage
         InitializeComponent();
     }
 
+    //reloads the history when opened
     protected override async void OnAppearing()
     {
         base.OnAppearing();

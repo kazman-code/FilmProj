@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FilmProj.FilmDetailsPage"
              Title="FilmDetailsPage">
+
+    <!--.xaml for details on films-->
     <VerticalStackLayout Padding="20" Spacing="10">
 
         <Label Text="{Binding emoji}" FontSize="60" HorizontalOptions="Center" />

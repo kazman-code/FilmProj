@@ -29,7 +29,7 @@ public partial class SettingsPage : ContentPage
         base.OnAppearing();
         UsernameLabel.Text = UserService.GetUsername();
     }
-
+    //swaps users
     private void SwitchUser_Clicked(object sender, EventArgs e)
     {
         Preferences.Remove("username");
